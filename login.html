@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Online Tuition Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+    <p>New Student? <a href="signup.html">Sign Up here</a></p>
+    <p>New Tutor? <a href="tutor-signup.html">Register here</a></p>
+  </div>
+
+<script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      // Hardcoded credentials
+      if(username === "Paramesh" && password === "1234") {
+        alert("Login successful as Student!");
+        localStorage.setItem('loggedInUser', 'student');
+        window.location.href = "index.html"; // Redirect to home/dashboard
+      } else if(username === "Ramesh" && password === "1234567") {
+        alert("Login successful as Tutor!");
+        localStorage.setItem('loggedInUser', 'tutor');
+        window.location.href = "index.html"; // Redirect to home/dashboard
+      } else {
+        alert("Invalid credentials. Please try again.");
+      }
+    });
+  </script>
+</body>
+</html>
